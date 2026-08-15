@@ -1,158 +1,129 @@
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-:root{
---text-color: white;
---bg-url: url(./assets/bg-mobile.jpg) no-repeat top center/cover;
---stroke-color:rgba(255, 255, 255, 0.5);
---surface-color: rgba(255, 255, 255, 0.1);
---surface-color-hover:rgba(255, 255, 255, 0.05);
---highlight-color:rgba(255, 255, 255, 0.2);
---switch-bg-url:url(./assets/moon-stars.svg) no-repeat center;
+:root {
+  --text-color: #fff;
+  --bg-url: url("./assets/bg-mobile.jpg") no-repeat top center / cover;
+  --stroke-color: rgba(255, 255, 255, 0.5);
+  --surface-color: rgba(255, 255, 255, 0.1);
+  --surface-color-hover: rgba(255, 255, 255, 0.2);
+  --highlight-color: rgba(255, 255, 255, 0.2);
+  --switch-icon: url("./assets/moon-stars.svg");
 }
 
 .light {
---text-color: black;
---bg-url: url(./assets/bg-mobile-light.jpg);
---stroke-color: rgba(0, 0, 0, 0.5);
---surface-color: rgba(0, 0, 0, 0.05);
---surface-color-hover:rgba(0, 0, 0, 0.02);
---highlight-color:rgba(0, 0, 0, 0.1);
---switch-bg-url:url(./assets/sun.svg) no-repeat center;
+  --text-color: #1d1d1f;
+  --bg-url: url("./assets/bg-mobile-light.jpg") no-repeat top center / cover;
+  --stroke-color: rgba(0, 0, 0, 0.45);
+  --surface-color: rgba(255, 255, 255, 0.38);
+  --surface-color-hover: rgba(255, 255, 255, 0.62);
+  --highlight-color: rgba(0, 0, 0, 0.1);
+  --switch-icon: url("./assets/sun.svg");
 }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-
-    /*background-image: url(./assets/bg-mobile.jpg);
-    background-repeat: no-repeat;
-    background-position: top center;
-    background-size: cover;
-    */
-
-    background: var(--bg-url);
-
+  min-height: 100vh;
+  background: var(--bg-url);
+  color: var(--text-color);
+  font-family: "Inter", sans-serif;
 }
+
+button, a { color: inherit; }
 
 #container {
-
-    width: 360px;
-    margin: 56px auto 0px auto;
-    color: var(--text-color);
-    
-   
+  width: min(100% - 48px, 588px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 56px 0 32px;
 }
 
-body * {
-    font-family:"Pliant", sans-serif;
-    color: var(--text-color)
+#profile { text-align: center; }
+
+#profile img {
+  width: 112px;
+  border: 2px solid var(--stroke-color);
+  border-radius: 50%;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
 }
 
-#profile{
-    text-align: center;
-}
-
-
-#profile img{
-width: 112px;
-}
-
-#profile p {
-    font-weight: 500;
-    line-height: 24px;
-    margin-top: 16px;
-}
+#profile p { margin-top: 16px; font-weight: 600; line-height: 24px; }
 
 #switch {
-    position: relative;
-    width: 64px;
-
-    margin: 4px auto;
+  position: relative;
+  display: block;
+  width: 64px;
+  height: 32px;
+  margin: 20px auto 12px;
+  padding: 0;
+  background: var(--surface-color);
+  border: 1px solid var(--stroke-color);
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
-#switch button {
-    width: 32px;
-    height: 32px;
-    background:white var(--switch-bg-url);
-    border: 0;
-    border-radius: 50%;
-
-    position: absolute;
-    right: 32px;
-    top: 50%;
-    z-index: 1;
-    transform: translateY(-50%);
+#switch::before {
+  position: absolute;
+  top: 50%; left: 3px;
+  width: 26px; height: 26px;
+  background: #fff var(--switch-icon) no-repeat center;
+  border-radius: 50%;
+  content: "";
+  transform: translateY(-50%);
+  transition: left 180ms ease, transform 180ms ease;
 }
 
-#switch span {
-    display: block;
-    width: 64px;
-    height: 24px;
-    background: var(--surface-color);
-    border: 1px solid var(--stroke-color);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    border-radius: 9999px;
-}
-
-.light #switch button {
-    right: 0px;
-    left: initial;
-}
+.light #switch::before { left: 33px; }
 
 ul {
-    list-style-type: none;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding:32px;
-
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 0;
+  list-style: none;
 }
 
-ul li a{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 16px 36px;
-
-    background:var(--surface-color);
-    border: 1px solid var(--stroke-color);
-    border-radius: 8px;
-    -webkit-backdrop-filter: blur(4px);
-    text-decoration: none;
-    
+ul li a {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 24px;
+  background: var(--surface-color);
+  border: 1px solid var(--stroke-color);
+  border-radius: 8px;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
 
-ul li a:hover {
-    background:var(--surface-color-hover);
-    border: 1.5px solid var(--text-color);
+ul li a:hover { background: var(--surface-color-hover); border-color: var(--text-color); transform: translateY(-2px); }
+
+#social-links { display: flex; justify-content: center; gap: 4px; padding: 12px 0; font-size: 24px; }
+
+#social-links a {
+  display: flex;
+  width: 48px; height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: background 180ms ease, transform 180ms ease;
 }
 
-#Social-Links {
-    display: flex;
-    justify-content: center;
-    padding: 24px 0;
-    font-size: 24px;
+#social-links a:hover { background: var(--highlight-color); transform: translateY(-2px); }
 
+a:focus-visible, button:focus-visible { outline: 3px solid var(--text-color); outline-offset: 3px; }
+
+footer { padding: 20px 0 0; font-size: 0.875rem; text-align: center; }
+
+@media (max-width: 420px) {
+  #container { width: min(100% - 32px, 588px); padding-top: 40px; }
 }
 
-
-
-#Social-Links a{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-}
-#Social-Links a:hover {
-    background:var(--highlight-color);
-    padding: 16px;
-    border-radius: 50%;
-}
-
-footer { padding: 24px;
-    text-align: center;
-
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
 }
